@@ -1,0 +1,95 @@
+# -----------------------
+# Python build artifacts
+# -----------------------
+*.py[co]
+__pycache__/
+*.egg-info/
+*.egg
+*.pyo
+*.pyd
+*.pdb
+
+# -----------------------
+# Virtual environments
+# -----------------------
+venv/
+env/
+ENV/
+.venv/
+.python-version
+
+# -----------------------
+# Logs and temp files
+# -----------------------
+*.log
+*.swp
+*.bak
+*.old
+*.tmp
+*.orig
+*~
+status
+
+# -----------------------
+# Local and sensitive configs
+# -----------------------
+*.conf
+*.env
+/odoo.conf
+
+# -----------------------
+# IDE / Editor files
+# -----------------------
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# -----------------------
+# JS / Node build artifacts
+# -----------------------
+node_modules/
+package-lock.json
+package.json
+tsconfig.json
+jsconfig.json
+.husky/
+
+# -----------------------
+# Odoo-specific
+# -----------------------
+odoo/filestore/
+odoo/addons/base/maintenance/
+install/win32/*.bat
+install/win32/meta.py
+setup/win32/static/less/
+setup/win32/static/wkhtmltopdf/
+setup/win32/static/postgresql*.exe
+
+# -----------------------
+# Build / Distribution
+# -----------------------
+/bin/
+/build/
+/dist/
+/include/
+/lib/
+/man/
+/share/
+/src/
+
+# -----------------------
+# Docs & build tools
+# -----------------------
+_build/
+docs/_build/
+*.mo
+*.pot
+
+# -----------------------
+# Keep some dotfiles
+# -----------------------
+!.gitignore
+!.github/
+!.mailmap
+!.weblate.json

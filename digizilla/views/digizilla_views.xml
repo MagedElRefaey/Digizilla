@@ -1,0 +1,81 @@
+<?xml version ="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_digizilla_records" model="ir.actions.act_window">
+        <field name="name">Digizilla</field>
+        <field name="res_model">digizilla.model</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <record id ="view_digizilla_tree" model="ir.ui.view">
+        <field name="name">digizilla.records.tree</field>
+        <field name="model">digizilla.model</field>
+        <field name="arch" type="xml">
+            <tree string="Digizilla Records">
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="country"/>
+                <field name="joining_date"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id ="view_digizilla_form" model="ir.ui.view">
+        <field name="name">digizilla.record.form</field>
+        <field name="model">digizilla.model</field>
+        <field name="arch" type="xml">
+            <form string="Digizilla Record">
+                <header>
+                    <button name="print_digizilla_report" string="Print Report" type="object"
+                        class="btn-primary" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="gender"/>
+                        <field name="country"/>
+                        <field name="joining_date"/>
+                        <field name="tags"/>
+                        <field name="customers"/>
+                        <field name="company_id"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                        <page string="Comments">
+                            <field name="comments"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form> 
+        </field>
+    </record>
+
+    <record id = "view_digizilla_kanban" model="ir.ui.view">
+        <field name="name">digizilla.record.kanban</field>
+        <field name="model">digizilla.model</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div>Gender: <field name="gender"/></div>
+                            <div>Country: <field name="country" /></div>
+                            <div>company: <field name="company_id" /></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

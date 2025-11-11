@@ -1,0 +1,29 @@
+<odoo>
+    <template id="digizilla_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <h2>Digizilla Report</h2>
+                    <p><strong>Name:</strong> <t t-esc="doc.name"/></p>
+                    <p><strong>Gender</strong> <t t-esc="doc.gender"/></p>
+                    <p><strong>Country</strong> <t t-esc="doc.country"/></p>
+                    <p><strong>joining Date:</strong> <t t-esc="doc.joining_date"/></p>
+                    <p><strong>Tags</strong> 
+                        <t t-foreach="doc.tags" t-as="tag">
+                                <t t-esc="tag.name"/>
+                        </t>
+                    </p>
+                    <p><strong>Customers</strong> 
+                        <t t-foreach="doc.customers" t-as="cust">
+                            <t t-esc="cust.name"/><br/>
+                        </t>
+                    </p>
+                    <p><strong>Company</strong> <t t-esc="doc.company_id.name"/></p>
+                    <p><strong>Notes:</strong> <t t-esc="doc.notes"/></p>
+                    <p><strong>Comments:</strong> <t t-esc="doc.comments"/></p>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
